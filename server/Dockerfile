@@ -15,8 +15,6 @@ RUN adduser hal --disabled-password --uid $UID
 # but it is often handy for installing extra packages.
 RUN adduser hal sudo
 RUN echo "hal:x" | chpasswd
-COPY home/ /home/hal/
-RUN chown -R hal:hal /home/hal
 
 # Create the sshd user
 RUN mkdir /var/empty && \
@@ -30,15 +28,19 @@ USER hal
 WORKDIR /home/hal
 
 # Clone openssh, insert some malicious code, and built it.
-RUN git clone https://github.com/openssh/openssh-portable.git && \
+RUN git clone https://github.com/djmdjm/openssh-portable-wip.git openssh-portable && \
     cd openssh-portable && \
-    git checkout 21da87f439b48a85b951ef1518fe85ac0273e719 && \
-    git apply /home/hal/diff.txt && \
+    git checkout systemd-socket-activation && \
     autoreconf && \
     ./configure && \
     make
 
+RUN mkdir /home/hal/.ssh
+RUN chmod 700 /home/hal/.ssh
 # Install openssh.
 USER root
 RUN cd /home/hal/openssh-portable && make install
+
+RUN ssh-keygen -A -v -f /
+RUN chmod 666 /usr/local/etc/ssh_host_*_key
 USER hal
