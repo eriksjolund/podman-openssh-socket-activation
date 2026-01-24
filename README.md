@@ -1,9 +1,15 @@
 # podman-openssh-socket-activation
 
-Demo of how to run socket-activated sshd with Podman. Source IP address is preserved. Network=none is possible. Very experimental.
+Demo of how to run socket-activated sshd with Podman. Source IP address is preserved. `Network=none` is possible. Very experimental.
 
 > [!WARNING]  
 > This is just an experiment
+
+There is a git branch named _systemd-socket-activation_
+
+https://github.com/djmdjm/openssh-portable-wip/tree/systemd-socket-activation
+
+Build a container image from the source code and run sshd with rootless podman + quadlet + systemd socket activation.
 
 status: very experimental
 
