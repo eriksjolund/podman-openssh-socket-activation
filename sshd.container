@@ -1,0 +1,5 @@
+[Container]
+Exec=/usr/local/sbin/sshd -D -d -A
+Image=localhost/sshd
+Network=none
+Volume=%h/test/test.pub:/home/hal/.ssh/authorized_keys:Z
