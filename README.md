@@ -36,7 +36,7 @@ status: very experimental
    ```
 6. Install socket unit file
    ```
-   cp sshd.container ~/.config/containers/systemd/
+   cp sshd.socket ~/.config/systemd/user/
    ```
 7. Create directory
    ```
@@ -52,7 +52,7 @@ status: very experimental
    ```
 10. Start the sshd socket unit
     ```
-    systemctl --user start ssdh.socket
+    systemctl --user start sshd.socket
     ```
 11. Log in to the sshd server
     ```
