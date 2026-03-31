@@ -9,6 +9,8 @@ There is a git branch named _systemd-socket-activation_
 
 https://github.com/djmdjm/openssh-portable-wip/tree/systemd-socket-activation
 
+(see also https://github.com/djmdjm/openssh-portable-wip/pull/7)
+
 Build a container image from the source code and run sshd with rootless podman + quadlet + systemd socket activation.
 
 status: very experimental
